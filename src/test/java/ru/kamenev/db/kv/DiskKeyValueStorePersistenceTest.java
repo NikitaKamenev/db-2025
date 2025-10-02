@@ -17,12 +17,12 @@ public class DiskKeyValueStorePersistenceTest {
         byte[] key = "k1".getBytes(StandardCharsets.UTF_8);
         byte[] value = "v1".getBytes();
 
-        try (DiskKeyValueStore store = new DiskKeyValueStore(dir.toString(), true)) {
+        try (DiskKeyValueStore store = DiskKeyValueStore.create(dir.toString(), true)) {
             store.put(key, value);
             store.flush();
         }
 
-        try (DiskKeyValueStore store2 = new DiskKeyValueStore(dir.toString(), true)) {
+        try (DiskKeyValueStore store2 = DiskKeyValueStore.create(dir.toString(), true)) {
             byte[] got = store2.get(key);
             assertThat(got).isNotNull();
             assertThat(got).isEqualTo(value);

@@ -34,7 +34,8 @@ public class DatabaseRegistry implements DatabaseRegistryService {
                 String dbId = dir.getFileName().toString();
                 try {
                     registerDiskStore(dbId, dir.toString(), defaultForceFsync);
-                } catch (IOException ignored) {
+                } catch (Exception e) {
+                    System.err.println("Failed to load database " + dbId + ": " + e.getMessage());
                 }
             });
         }
@@ -49,8 +50,12 @@ public class DatabaseRegistry implements DatabaseRegistryService {
 
     public synchronized void registerDiskStore(String dbId, String dataDir, boolean forceFsync) throws IOException {
         if (stores.containsKey(dbId)) return;
-        DiskKeyValueStore store = new DiskKeyValueStore(dataDir, forceFsync);
-        stores.put(dbId, store);
+        try {
+            DiskKeyValueStore store = DiskKeyValueStore.create(dataDir, forceFsync);
+            stores.put(dbId, store);
+        } catch (Exception e) {
+            throw new IOException("Failed to create DiskKeyValueStore for " + dbId + " in " + dataDir + ": " + e.getMessage(), e);
+        }
     }
 
     @Override
