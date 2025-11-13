@@ -1,0 +1,32 @@
+logging:
+  level:
+    ru.kamenev.db: INFO
+    AUDIT: INFO
+
+server:
+  port: 8080
+
+security:
+  jwt:
+    secret: dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q=
+    access-ttl-seconds: 900
+
+app:
+  audit:
+    enabled: true
+    mode: ALL_REQUESTS
+    file: logs/audit.log
+  bootstrap:
+    admin:
+      username: admin
+      password: admin
+  db:
+    rootDir: ./dbs
+    defaultForceFsync: false
+  cluster:
+    role: master
+    nodeId: master
+    shards: 2
+    replicasPerShard: 2
+    healthCheckInterval: 5000
+

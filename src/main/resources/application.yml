@@ -23,3 +23,9 @@ app:
   db:
     rootDir: ./dbs
     defaultForceFsync: false
+  cluster:
+    role: master
+    nodeId: master
+    shards: 2
+    replicasPerShard: 2
+    healthCheckInterval: 5000

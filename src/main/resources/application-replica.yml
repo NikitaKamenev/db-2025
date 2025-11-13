@@ -1,0 +1,30 @@
+logging:
+  level:
+    ru.kamenev.db: INFO
+    AUDIT: INFO
+
+server:
+  port: ${REPLICA_PORT:8081}
+
+security:
+  jwt:
+    secret: dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q=
+    access-ttl-seconds: 900
+
+app:
+  audit:
+    enabled: true
+    mode: ALL_REQUESTS
+    file: logs/audit-${REPLICA_NODE_ID:replica1}.log
+  bootstrap:
+    admin:
+      username: admin
+      password: admin
+  db:
+    rootDir: ./dbs-${REPLICA_NODE_ID:replica1}
+    defaultForceFsync: false
+  cluster:
+    role: replica
+    nodeId: ${REPLICA_NODE_ID:replica1}
+    masterUrl: ${MASTER_URL:http://localhost:8080}
+
